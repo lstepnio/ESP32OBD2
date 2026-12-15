@@ -1,9 +1,16 @@
 # eGauge
 
-A standalone round OBD-II gauge with a native Android companion. Configure vehicle
-readings, pages, alerts and display settings, then let the gauge run independently.
-Owner-protected Bluetooth handles setup; authenticated private Wi-Fi carries signed
-firmware updates. Normal use needs no account.
+I put a 5.7L Hemi in my Jeep Wrangler and ended up with two diagnostic ports.
+The engine computer talks through one, the transmission controller through the
+other. I wanted to see RPM and gear on the same little round gauge.
+
+That's how eGauge started. It's a standalone ESP32 OBD-II gauge. I use the
+Android app to pick readings, lay out pages, and set alerts. After that, the
+phone can stay in my pocket.
+
+The free firmware supports one OBD-II adapter, which is all most vehicles
+need. The two-adapter setup I built for the Jeep requires a private build.
+[What each build supports](docs/architecture/platforms-and-releases.md#platform-feature-flags)
 
 [Project website](https://egauge.majjix.com/) · [Website maintenance](website/README.md)
 
@@ -44,17 +51,17 @@ This is not a production product or a blanket compatibility claim.
 Existing paired gauges normally update through App/Wi-Fi.
 For historical downloads, see [older-release instructions](https://egauge.majjix.com/recovery/#older-releases).
 
-Most vehicles use one adapter in their standard OBD-II port for available engine
-and transmission data. Some swaps, including our Hemi-swapped Jeep with separate
-ECM and TCM diagnostic ports, need two adapters to read both at once, one per port.
-This is an uncommon swap-specific configuration, not a typical vehicle requirement.
+The Android app pairs with the gauge over Bluetooth. Signed firmware updates
+use a private Wi-Fi connection. Everyday use doesn't require an account.
+The readings you can display depend on what your vehicle reports.
+[Vehicle connections](docs/architecture/vehicle-connections.md)
 
 Additional boards, displays and form factors are planned as hardware is evaluated.
 Only the original board has free public firmware; additional hardware integrations
 and releases default to private. See [platform and release policy](docs/architecture/platforms-and-releases.md).
 [Contact us about custom needs](https://egauge.majjix.com/#custom-form).
-Phone-only virtual gauges and possible Android Auto solutions are being investigated;
-neither is available today. [Recovery maintenance and verification](web-recovery/README.md).
+The [Android virtual gauge](docs/architecture/virtual-gauge.md) is in development.
+Android Auto remains under consideration. [Recovery maintenance and verification](web-recovery/README.md).
 
 ## Development
 
